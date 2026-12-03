@@ -1,0 +1,15 @@
+name: Supabase policies and testing
+description: RLS, участие или двухпользовательская проверка
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Ожидаемый результат
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Критерии готовности и проверка
+    validations:
+      required: true

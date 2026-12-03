@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { validateEvent } from '../src/features/events.js';
+const valid = () => ({ title: 'Вечер настольных игр', description: 'Собираемся играть и знакомиться в кампусе.', location: 'Коворкинг, 3 этаж', category: 'games', cover_style: 'lavender', starts_at: new Date(Date.now() + 86400000).toISOString() });
+test('accepts a valid future event', () => { const result = validateEvent(valid()); assert.deepEqual(result.errors, {}); assert.equal(result.value.title, 'Вечер настольных игр'); });
+test('rejects a title shorter than five characters', () => { const data = valid(); data.title = 'Игра'; assert.ok(validateEvent(data).errors.title); });
+test('rejects an overlong title and description', () => { const data = valid(); data.title = 'x'.repeat(81); data.description = 'x'.repeat(601); const errors = validateEvent(data).errors; assert.ok(errors.title); assert.ok(errors.description); });
+test('rejects a location shorter than three characters', () => { const data = valid(); data.location = 'AB'; assert.ok(validateEvent(data).errors.location); });
+test('rejects a category outside the six allowed values', () => { const data = valid(); data.category = 'party'; assert.ok(validateEvent(data).errors.category); });
+test('rejects a date in the past', () => { const data = valid(); data.starts_at = new Date(Date.now() - 60000).toISOString(); assert.ok(validateEvent(data).errors.starts_at); });
+test('rejects a missing cover style', () => { const data = valid(); data.cover_style = 'photo'; assert.ok(validateEvent(data).errors.cover_style); });

@@ -1,0 +1,15 @@
+name: Events and filters
+description: Каталог, категории, поиск или детали
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Ожидаемый результат
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Критерии готовности и проверка
+    validations:
+      required: true

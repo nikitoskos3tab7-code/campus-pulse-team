@@ -1,0 +1,15 @@
+name: Authentication and event form
+description: Вход, регистрация, создание или изменение
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Ожидаемый результат
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Критерии готовности и проверка
+    validations:
+      required: true
